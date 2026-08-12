@@ -1,16 +1,40 @@
 {
-  "name": "Tokyo-night-mac",
+  "name": "tokyo-night-mac",
   "displayName": "Tokyo Night Mac",
-  "description": "A macOS-inspired VS Code theme extension containing coordinated dark and light themes.",
+  "description": "A macOS-inspired VS Code color theme with coordinated Tokyo Night dark and Tokyo City light variants.",
   "version": "1.0.0",
   "publisher": "Carol White",
+  "author": {
+    "name": "Carol White",
+    "url": "https://github.com/syxb2"
+  },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/syxb2/tokoy-night-mac.git"
+  },
+  "homepage": "https://github.com/syxb2/tokoy-night-mac#readme",
+  "bugs": {
+    "url": "https://github.com/syxb2/tokoy-night-mac/issues"
+  },
   "engines": {
     "vscode": "^1.80.0"
   },
   "categories": [
     "Themes"
   ],
+  "keywords": [
+    "theme",
+    "color-theme",
+    "dark-theme",
+    "light-theme",
+    "tokyo-night",
+    "macos"
+  ],
+  "galleryBanner": {
+    "color": "#1F1F1F",
+    "theme": "dark"
+  },
   "contributes": {
     "themes": [
       {

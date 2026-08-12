@@ -1,56 +1,71 @@
 # Tokyo Night Mac
 
-一个以 Tokyo Night 为灵感的同时包含深色和浅色外观的 MacOS 风格的本地 VS Code 主题扩展。
+一套受 macOS 视觉语言启发的 VS Code 配色主题，同时提供协调一致的深色与浅色外观。它保留 Tokyo Night / Tokyo City 的代码高亮特色，并使用更接近 VS Code 原生界面的中性背景、克制边框和 macOS 风格文字选区。
+
+## 主要特点
+
+- 一个扩展同时提供深色和浅色主题，可随工作环境切换；
+- 保留 Tokyo Night 与 Tokyo City 的代码语法和终端 ANSI 配色；
+- UI 背景参考 VS Code Dark Modern 与 Light Modern；
+- 选区颜色匹配 macOS 深色和浅色外观；
+- 纯 JSON 主题扩展，不包含运行时代码或遥测。
+
+支持 VS Code 1.80 及更高版本。主题可在 macOS、Windows 和 Linux 上使用。
 
 ## 包含的主题
 
-- **Tokyo Night Mac Dark**：Dark Modern 界面与 Tokyo Night 代码、终端配色，并包含此前定制的边框、UI 亮度和 macOS 深色文字选区。
-- **Tokyo Night Mac Light**：Tokyo City Lighter 代码配色与 VS Code Light Modern 中性白色界面，并使用本机 macOS 浅色文字选区颜色。
+### Tokyo Night Mac Dark
+
+Dark Modern 界面与 Tokyo Night 代码、终端配色，并包含定制的边框、UI 亮度和 macOS 深色文字选区。
+
+![Tokyo Night Mac Dark](media/TokyoNightMacDark.png)
+
+### Tokyo Night Mac Light
+
+Tokyo City Lighter 代码配色与 VS Code Light Modern 中性白色界面，并使用 macOS 浅色文字选区颜色。
+
+![Tokyo Night Mac Light](media/TokyoNightMacLight.png)
 
 ## 安装
 
 ### 1. 克隆仓库
 
-确保本机已安装 Git，然后在终端运行：
-
 ```sh
-git clone https://github.com/syxb2/Tokyo-night-mac.git
-cd Tokyo-night-mac
+git clone https://github.com/syxb2/tokoy-night-mac.git
+cd tokoy-night-mac
 ```
 
 ### 2. 安装扩展
 
-1. 打开 VS Code；
-2. 使用 `Cmd+Shift+P` 打开命令面板；
-3. 执行：
-
-```text
-Developer: Install Extension from Location...
-```
-
-4. 选择刚刚克隆的 `Tokyo-night-mac` 文件夹；
-5. 按提示重新加载 VS Code 窗口。
+1. 打开 VS Code，使用 `Cmd+Shift+P`（Windows/Linux 为 `Ctrl+Shift+P`）打开命令面板；
+2. 执行 `Developer: Install Extension from Location...`；
+3. 选择刚刚克隆的 `tokoy-night-mac` 文件夹；
+4. 按提示重新加载 VS Code 窗口。
 
 ### 3. 选择主题
 
-使用 `Cmd+Shift+P` 打开命令面板，执行 `Preferences: Color Theme`，然后选择：
+打开命令面板并执行 `Preferences: Color Theme`，然后选择：
 
 - `Tokyo Night Mac Dark`
 - `Tokyo Night Mac Light`
 
 ### 更新
 
-进入本地仓库并拉取最新版本，然后重新加载 VS Code：
-
 ```sh
-cd Tokyo-night-mac
+cd tokoy-night-mac
 git pull
 ```
 
-## 来源与许可
+拉取更新后重新加载 VS Code。
 
-- 深色语法来源：Enkia Tokyo Night 1.1.2，MIT License；
-- 浅色主题来源：Huy Tran Tokyo City 0.2.4，MIT License；
-- 界面背景参考本机 Visual Studio Code 内置 Dark Modern 与 Light Modern 主题。
+## 反馈与贡献
 
-对应许可证见 `TOKYO_NIGHT_LICENSE.txt` 和 `TOKYO_CITY_LICENSE.txt`。扩展为纯 JSON 主题，不运行任何代码。
+发现显示问题或希望调整颜色时，请提交 [GitHub Issue](https://github.com/syxb2/tokoy-night-mac/issues)。建议附上操作系统、VS Code 版本、受影响区域以及截图。贡献前请阅读 [AGENTS.md](AGENTS.md)。
+
+## 致谢与许可
+
+- 深色语法基于 [Enkia Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme)；
+- 浅色主题基于 [Huy Tran Tokyo City](https://github.com/huytd/vscode-tokyo-city)；
+- 界面背景参考 Visual Studio Code 内置 Dark Modern 与 Light Modern。
+
+本项目采用 [MIT License](LICENSE)，不运行任何代码。
