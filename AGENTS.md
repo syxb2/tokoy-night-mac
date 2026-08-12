@@ -17,7 +17,7 @@ No dependency installation or build step is required. Validate the strict JSON m
 node -e 'JSON.parse(require("fs").readFileSync("package.json", "utf8"))'
 ```
 
-The light theme contains JSON-with-comments, so preview both themes through VS Code rather than parsing every file with `JSON.parse`. Run `Developer: Install Extension from Location...`, select this repository, reload the window, and choose either `Tokoy Night Mac Dark` or `Tokoy Night Mac Light`. Use `git diff --check` before committing to catch whitespace errors.
+The light theme contains JSON-with-comments, so preview both themes through VS Code rather than parsing every file with `JSON.parse`. Run `Developer: Install Extension from Location...`, select this repository, reload the window, and choose either `Tokyo Night Mac Dark` or `Tokyo Night Mac Light`. Use `git diff --check` before committing to catch whitespace errors.
 
 ## Coding Style & Naming Conventions
 

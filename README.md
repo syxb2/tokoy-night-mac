@@ -1,26 +1,51 @@
-# Tokoy Night Mac
+# Tokyo Night Mac
 
-一个同时包含深色和浅色外观的本地 VS Code 主题扩展。
+一个以 Tokyo Night 为灵感的同时包含深色和浅色外观的 MacOS 风格的本地 VS Code 主题扩展。
 
 ## 包含的主题
 
-- **Tokoy Night Mac Dark**：Dark Modern 界面与 Tokyo Night 代码、终端配色，并包含此前定制的边框、UI 亮度和 macOS 深色文字选区。
-- **Tokoy Night Mac Light**：Tokyo City Lighter 代码配色与 VS Code Light Modern 中性白色界面，并使用本机 macOS 浅色文字选区颜色。
-
-两个主题文件从各自独立项目原样复制到此扩展中。
+- **Tokyo Night Mac Dark**：Dark Modern 界面与 Tokyo Night 代码、终端配色，并包含此前定制的边框、UI 亮度和 macOS 深色文字选区。
+- **Tokyo Night Mac Light**：Tokyo City Lighter 代码配色与 VS Code Light Modern 中性白色界面，并使用本机 macOS 浅色文字选区颜色。
 
 ## 安装
 
-在 VS Code 命令面板执行：
+### 1. 克隆仓库
+
+确保本机已安装 Git，然后在终端运行：
+
+```sh
+git clone https://github.com/syxb2/Tokyo-night-mac.git
+cd Tokyo-night-mac
+```
+
+### 2. 安装扩展
+
+1. 打开 VS Code；
+2. 使用 `Cmd+Shift+P` 打开命令面板；
+3. 执行：
 
 ```text
 Developer: Install Extension from Location...
 ```
 
-选择 `Code/Tokoy-Night-Mac` 文件夹，重新加载窗口，然后在 `Preferences: Color Theme` 中选择：
+4. 选择刚刚克隆的 `Tokyo-night-mac` 文件夹；
+5. 按提示重新加载 VS Code 窗口。
 
-- `Tokoy Night Mac Dark`
-- `Tokoy Night Mac Light`
+### 3. 选择主题
+
+使用 `Cmd+Shift+P` 打开命令面板，执行 `Preferences: Color Theme`，然后选择：
+
+- `Tokyo Night Mac Dark`
+- `Tokyo Night Mac Light`
+
+### 更新
+
+进入本地仓库并拉取最新版本，然后重新加载 VS Code：
+
+```sh
+cd Tokyo-night-mac
+git pull
+```
 
 ## 来源与许可
 
