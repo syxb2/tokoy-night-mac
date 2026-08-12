@@ -1,0 +1,28 @@
+{
+  "name": "tokoy-night-mac",
+  "displayName": "Tokoy Night Mac",
+  "description": "A macOS-inspired VS Code theme extension containing coordinated dark and light themes.",
+  "version": "1.0.0",
+  "publisher": "baijiale-local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Tokoy Night Mac Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-modern-tokyo-night-color-theme.json"
+      },
+      {
+        "label": "Tokoy Night Mac Light",
+        "uiTheme": "vs",
+        "path": "./themes/Tokyo City Lighter White-color-theme.json"
+      }
+    ]
+  }
+}
