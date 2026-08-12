@@ -3,7 +3,7 @@
   "displayName": "Tokoy Night Mac",
   "description": "A macOS-inspired VS Code theme extension containing coordinated dark and light themes.",
   "version": "1.0.0",
-  "publisher": "baijiale-local",
+  "publisher": "Carol White",
   "license": "MIT",
   "engines": {
     "vscode": "^1.80.0"
