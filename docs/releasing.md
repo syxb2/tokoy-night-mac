@@ -114,3 +114,5 @@ actionlint .github/workflows/release.yml
 - 标签与 `version` 不一致：删除标签后重新打，`git push origin :refs/tags/vX.Y.Z` 再 `git tag vX.Y.Z`。
 - `Invalid extension "publisher"`：`publisher` 必须是发布者标识，不能带空格，当前使用 `CarolWhite`，展示名 `Carol White` 保留在 `author.name`、`LICENSE` 和 README 中。
 - 以后要发布到 VS Code Marketplace：需要先在 Marketplace 注册发布者（ID 必须与 `package.json` 的 `publisher` 一致），再配置 `VSCE_PAT` 并新增发布步骤。
+
+仓库里每个文件的作用见 [project-structure.md](project-structure.md)。
