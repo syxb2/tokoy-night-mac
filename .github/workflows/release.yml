@@ -103,17 +103,3 @@ jobs:
           else
             gh release create "$TAG" "$VSIX" --title "$TAG" --generate-notes
           fi
-
-      # 可选：配置 VSCE_PAT 后自动发布到 VS Code Marketplace
-      - name: Publish to VS Code Marketplace
-        if: ${{ secrets.VSCE_PAT != '' }}
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: npx --yes @vscode/vsce@latest publish --packagePath "${{ steps.meta.outputs.vsix }}" --skip-duplicate
-
-      # 可选：配置 OVSX_PAT 后自动发布到 Open VSX
-      - name: Publish to Open VSX
-        if: ${{ secrets.OVSX_PAT != '' }}
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: npx --yes ovsx@latest publish "${{ steps.meta.outputs.vsix }}" --skip-duplicate

@@ -73,7 +73,7 @@ git push origin v1.0.0
 
 标签必须与 `package.json` 的 `version` 对应（`v1.0.0` 对应 `1.0.0`），不一致时工作流会直接失败。发布说明取自 `CHANGELOG.md` 中该版本的段落，没有对应段落时使用 GitHub 自动生成的变更列表。
 
-需要重新打包时，可以在 Actions 页面手动运行 Release 工作流并填入已经推送的标签；已存在的 Release 只会更新 `.vsix` 附件。如果在仓库中配置了 `VSCE_PAT` 或 `OVSX_PAT` secret，同一次运行还会把扩展发布到 VS Code Marketplace 或 Open VSX。
+需要重新打包时，可以在 Actions 页面手动运行 Release 工作流并填入已经推送的标签；已存在的 Release 只会更新 `.vsix` 附件。目前只发布 GitHub Release，VS Code Marketplace 和 Open VSX 暂未接入。
 
 本地检查打包结果：
 
