@@ -19,6 +19,8 @@ node -e 'JSON.parse(require("fs").readFileSync("package.json", "utf8"))'
 
 The light theme contains JSON-with-comments, so preview both themes through VS Code rather than parsing every file with `JSON.parse`. Run `Developer: Install Extension from Location...`, select this repository, reload the window, and choose either `Tokyo Night Mac Dark` or `Tokyo Night Mac Light`. Use `git diff --check` before committing to catch whitespace errors.
 
+Releases are automated: pushing a `v*` tag triggers `.github/workflows/release.yml`, which packages the extension with `@vscode/vsce` and attaches the `.vsix` to a GitHub Release. Keep the tag, the `version` field, and the matching `CHANGELOG.md` section in sync. `.vscodeignore` controls what enters the VSIX; keep it in sync with files referenced from `README.md`. The `publisher` field must stay a Marketplace publisher identifier (`CarolWhite`): `@vscode/vsce` rejects the human-friendly name `Carol White`, so keep the display name in `author.name`, `LICENSE`, and the README instead.
+
 ## Coding Style & Naming Conventions
 
 Use two-space indentation in `package.json` and four-space indentation in theme files, preserving each file’s existing style. Keep VS Code color keys in their canonical dotted form, such as `editor.selectionBackground`. Use six- or eight-digit hexadecimal colors and retain the surrounding file’s letter casing. Make narrowly scoped changes: UI work belongs under `colors`; syntax changes belong under `tokenColors` or semantic-token settings. Do not reformat entire theme files for a small color edit.

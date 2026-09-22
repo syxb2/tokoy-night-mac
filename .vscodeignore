@@ -1,0 +1,14 @@
+# 仓库与 CI 相关文件，不需要进入 VSIX
+.github/**
+AGENTS.md
+.gitignore
+.vscodeignore
+**/*.vsix
+
+# 编辑器与系统文件
+.vscode/**
+.vscode-test/**
+.git/**
+node_modules/**
+**/.DS_Store
+**/._*

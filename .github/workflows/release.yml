@@ -1,0 +1,119 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "已推送的版本标签，例如 v1.0.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Package and publish VSIX
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate manifest and tag
+        id: meta
+        run: |
+          set -euo pipefail
+          node -e 'JSON.parse(require("fs").readFileSync("package.json", "utf8"))'
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            tag="${{ inputs.tag }}"
+            # 手动触发时标签必须已经推送，避免 release 指向不确定的提交
+            git rev-parse --verify "refs/tags/$tag" >/dev/null 2>&1 || {
+              echo "::error::找不到标签 $tag，请先执行 git push origin $tag"
+              exit 1
+            }
+          else
+            tag="${GITHUB_REF_NAME}"
+          fi
+
+          version="${tag#v}"
+          pkg_version="$(node -p 'require("./package.json").version')"
+          if [ "$version" != "$pkg_version" ]; then
+            echo "::error::标签 $tag 与 package.json 中的 version ($pkg_version) 不一致"
+            exit 1
+          fi
+
+          {
+            echo "tag=$tag"
+            echo "version=$version"
+            echo "vsix=tokyo-night-mac-$version.vsix"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Package VSIX
+        run: npx --yes @vscode/vsce@latest package --out "${{ steps.meta.outputs.vsix }}"
+
+      - name: Extract release notes
+        id: notes
+        run: |
+          set -euo pipefail
+          awk -v v="${{ steps.meta.outputs.version }}" '
+            /^#+ +/ {
+              if (inside) exit
+              if (index($0, v) > 0) { inside = 1; next }
+            }
+            inside { print }
+          ' CHANGELOG.md > release-notes.md
+
+          if grep -q '[^[:space:]]' release-notes.md; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.vsix }}
+          path: ${{ steps.meta.outputs.vsix }}
+          if-no-files-found: error
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VSIX: ${{ steps.meta.outputs.vsix }}
+          HAS_NOTES: ${{ steps.notes.outputs.found }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # 重新运行同一个标签时只替换附件，不覆盖已发布的说明
+            gh release upload "$TAG" "$VSIX" --clobber
+          elif [ "$HAS_NOTES" = "true" ]; then
+            gh release create "$TAG" "$VSIX" --title "$TAG" --notes-file release-notes.md
+          else
+            gh release create "$TAG" "$VSIX" --title "$TAG" --generate-notes
+          fi
+
+      # 可选：配置 VSCE_PAT 后自动发布到 VS Code Marketplace
+      - name: Publish to VS Code Marketplace
+        if: ${{ secrets.VSCE_PAT != '' }}
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx --yes @vscode/vsce@latest publish --packagePath "${{ steps.meta.outputs.vsix }}" --skip-duplicate
+
+      # 可选：配置 OVSX_PAT 后自动发布到 Open VSX
+      - name: Publish to Open VSX
+        if: ${{ secrets.OVSX_PAT != '' }}
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: npx --yes ovsx@latest publish "${{ steps.meta.outputs.vsix }}" --skip-duplicate
