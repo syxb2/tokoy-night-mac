@@ -8,7 +8,9 @@
 .
 ├── .github/workflows/release.yml                    发布工作流
 ├── .gitignore                                       忽略 macOS 系统文件
-├── .vscodeignore                                    控制哪些文件打进 VSIX
+├── .vscodeignore                                    控制哪些文件打进 VSIX；
+│                                                    VSIX 就是 VS Code 扩展的安装包格式
+│                                                    它本质是一个 zip 压缩包
 ├── AGENTS.md                                        仓库约定，供助手和贡献者阅读
 ├── CHANGELOG.md                                     版本变更记录，同时是 Release 说明的来源
 ├── LICENSE                                          本扩展的 MIT 许可
