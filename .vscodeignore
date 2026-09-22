@@ -1,5 +1,6 @@
 # 仓库与 CI 相关文件，不需要进入 VSIX
 .github/**
+docs/**
 AGENTS.md
 .gitignore
 .vscodeignore

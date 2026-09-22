@@ -60,28 +60,14 @@ git pull
 
 ## 发布新版本
 
-仓库使用 GitHub Actions 自动打包：推送 `v*` 标签后，[release.yml](https://github.com/syxb2/tokoy-night-mac/blob/main/.github/workflows/release.yml) 会用 `@vscode/vsce` 生成 `.vsix`，并创建同名 GitHub Release 附带该文件。
-
-1. 更新 `package.json` 中的 `version`，并在 `CHANGELOG.md` 中补充同一版本的条目；
-2. 提交并推送改动；
-3. 打标签并推送。
+推送 `v*` 标签后，GitHub Actions 会自动打包并发布到 GitHub Release。目前只发布 Release，VS Code Marketplace 和 Open VSX 没有接入。
 
 ```sh
 git tag v1.0.0
 git push origin v1.0.0
 ```
 
-标签必须与 `package.json` 的 `version` 对应（`v1.0.0` 对应 `1.0.0`），不一致时工作流会直接失败。发布说明取自 `CHANGELOG.md` 中该版本的段落，没有对应段落时使用 GitHub 自动生成的变更列表。
-
-需要重新打包时，可以在 Actions 页面手动运行 Release 工作流并填入已经推送的标签；已存在的 Release 只会更新 `.vsix` 附件。目前只发布 GitHub Release，VS Code Marketplace 和 Open VSX 暂未接入。
-
-本地检查打包结果：
-
-```sh
-npx @vscode/vsce package
-```
-
-生成的 `.vsix` 可用 `Extensions: Install from VSIX...` 安装。
+标签必须与 `package.json` 的 `version` 对应（`v1.0.0` 对应 `1.0.0`）。完整的发布清单、补发方式和常见问题见 [docs/releasing.md](https://github.com/syxb2/tokyo-night-mac/blob/main/docs/releasing.md)。
 
 ## 反馈与贡献
 
