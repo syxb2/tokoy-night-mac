@@ -64,6 +64,8 @@
         "sideBarSectionHeader.foreground": "#4c505e",
         "sideBarSectionHeader.border": "#e9e9eb",
         "sideBar.dropBackground": "#f8f8f8",
+        "surface.background": "#f8f8f8",
+        "modernSideBar.background": "#f8f8f8",
 
         "list.dropBackground": "#e8e8e8",
         "list.deemphasizedForeground":"#4c505e",
